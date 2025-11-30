@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MIPS → 32-bit Binary Translator (Web)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="container">
+  <h2>MIPS → 32-bit Binary Translator (Web)</h2>
+  <p class="subtitle">Type MIPS instructions (one per line). Supported: ADD, SUB, ADDI, LW, SW, BEQ, J.</p>
+
+  <div class="layout">
+
+    <!-- LEFT SECTION -->
+    <div class="left-box">
+      <label class="label-title">Input MIPS Assembly</label>
+
+      <textarea id="input">Example:
+ADD $t0, $t1, $t2
+ADDI $t0, $t1, 10
+LW $t0, 4($t1)
+BEQ $t0, $t1, 16
+J 1024</textarea>
+
+      <div class="btn-row">
+        <button id="go">Translate</button>
+        <button id="clear">Clear</button>
+        <button id="sample">Load Sample</button>
+      </div>
+
+      <label class="label-title">Output (one per input line)</label>
+      <textarea id="output" readonly></textarea>
+    </div>
+
+    <!-- RIGHT SECTION -->
+    <div class="right-box">
+
+      <div class="card">
+        <h3>Registers (sample mapping)</h3>
+        <div class="reg-grid">
+          <div>$zero<br>0</div>
+          <div>$t0<br>8</div>
+          <div>$t1<br>9</div>
+          <div>$t2<br>10</div>
+          <div>$t3<br>11</div>
+          <div>$s0<br>16</div>
+          <div>$s1<br>17</div>
+          <div>$s2<br>18</div>
+          <div>$s3<br>19</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Opcodes & funct codes (used)</h3>
+        <table class="opcode-table">
+          <tr><th>Instr</th><th>Type</th><th>Opcode/Funct</th></tr>
+          <tr><td>ADD</td><td>R</td><td>opcode=000000 funct=100000</td></tr>
+          <tr><td>SUB</td><td>R</td><td>opcode=000000 funct=100010</td></tr>
+          <tr><td>ADDI</td><td>I</td><td>opcode=001000</td></tr>
+          <tr><td>LW</td><td>I</td><td>opcode=100011</td></tr>
+          <tr><td>SW</td><td>I</td><td>opcode=101011</td></tr>
+          <tr><td>BEQ</td><td>I</td><td>opcode=000100</td></tr>
+          <tr><td>J</td><td>J</td><td>opcode=000010</td></tr>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
